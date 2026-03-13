@@ -15,7 +15,12 @@ const pdfParse = require("pdf-parse");
 
 const app = express();
 
-app.use(cors());
+const corsOptions = {
+  origin: ['http://localhost:3000', 'http://localhost:5173'],
+  credentials: true
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Create required folders if they don't exist
@@ -76,10 +81,11 @@ app.post("/upload", upload.single("file"), async (req, res) => {
                 fs.unlinkSync(uploadFilePath);
             }
 
+            const baseUrl = process.env.API_BASE_URL || 'http://localhost:5000';
             res.json({
                 message: "File converted successfully!",
-                downloadUrl: `http://localhost:5000/download/${outputFileName}`,
-                viewUrl: `http://localhost:5000/view/${outputFileName}`
+                downloadUrl: `${baseUrl}/download/${outputFileName}`,
+                viewUrl: `${baseUrl}/view/${outputFileName}`
             });
 
         } catch (innerError) {

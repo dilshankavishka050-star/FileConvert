@@ -72,17 +72,28 @@ function App() {
 
     try {
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      console.log('API URL:', apiUrl);
+      
       const response = await fetch(`${apiUrl}/upload`, {
         method: 'POST',
         body: formData,
+        headers: {
+          'Accept': 'application/json',
+        }
       });
 
       clearInterval(progressInterval);
       setProgress(100);
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Conversion failed');
+        let errorMessage = 'Conversion failed';
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.error || errorMessage;
+        } catch {
+          errorMessage = `Server error (${response.status}): ${response.statusText}`;
+        }
+        throw new Error(errorMessage);
       }
 
       const data = await response.json();
@@ -93,8 +104,8 @@ function App() {
       
     } catch (err) {
       clearInterval(progressInterval);
-      console.error(err);
-      setErrorMsg(err.message);
+      console.error('Fetch error:', err);
+      setErrorMsg(err.message || 'Failed to connect to server. Make sure the backend is running.');
       setStatus('idle');
     }
   };
