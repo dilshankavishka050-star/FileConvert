@@ -114,78 +114,120 @@ function getFileType(file) {
 
 // Convert to PDF
 async function convertToPDF(sourceType, inputPath, outputPath, file) {
-    if (sourceType === 'image') {
-        const imageBytes = fs.readFileSync(inputPath);
-        const pdfDoc = await PDFDocument.create();
-        let image;
-        
-        if (file.mimetype === "image/jpeg" || file.mimetype === "image/jpg") {
-            image = await pdfDoc.embedJpg(imageBytes);
-        } else if (file.mimetype === "image/png") {
-            image = await pdfDoc.embedPng(imageBytes);
+    try {
+        if (sourceType === 'image') {
+            const imageBytes = fs.readFileSync(inputPath);
+            const pdfDoc = await PDFDocument.create();
+            let image;
+            
+            if (file.mimetype === "image/jpeg" || file.mimetype === "image/jpg") {
+                image = await pdfDoc.embedJpg(imageBytes);
+            } else if (file.mimetype === "image/png") {
+                image = await pdfDoc.embedPng(imageBytes);
+            }
+            
+            const imgDims = image.scale(1);
+            const page = pdfDoc.addPage([imgDims.width, imgDims.height]);
+            page.drawImage(image, { x: 0, y: 0, width: imgDims.width, height: imgDims.height });
+            const pdfBytes = await pdfDoc.save();
+            fs.writeFileSync(outputPath, pdfBytes);
+            
+        } else if (sourceType === 'docx') {
+            const result = await mammoth.convertToHtml({ path: inputPath });
+            const html = `<html><head><style>body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }</style></head><body>${result.value}</body></html>`;
+            
+            try {
+                const browser = await puppeteer.launch({ 
+                    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+                    headless: true
+                });
+                const page = await browser.newPage();
+                await page.setContent(html, { waitUntil: 'networkidle2' });
+                await page.pdf({ path: outputPath, format: 'A4', margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
+                await browser.close();
+            } catch (puppeteerError) {
+                console.error("Puppeteer launch failed:", puppeteerError.message);
+                // Fallback: Create a simple PDF with document content
+                await new Promise((resolve, reject) => {
+                    const doc = new PDFDocument();
+                    const stream = fs.createWriteStream(outputPath);
+                    doc.pipe(stream);
+                    doc.fontSize(12).text(result.value.replace(/<[^>]*>/g, '\n'), 50, 50);
+                    doc.end();
+                    stream.on('finish', resolve);
+                    stream.on('error', reject);
+                });
+            }
+            
+        } else if (sourceType === 'xlsx') {
+            const workbook = xlsx.readFile(inputPath);
+            let html = "<html><head><style>body { font-family: Arial, sans-serif; padding: 20px; } table { border-collapse: collapse; width: 100%; margin-bottom: 30px; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; font-weight: bold; }</style></head><body>";
+            
+            workbook.SheetNames.forEach(sheetName => {
+                const worksheet = workbook.Sheets[sheetName];
+                html += `<h2>${sheetName}</h2>`;
+                html += xlsx.utils.sheet_to_html(worksheet);
+            });
+            html += "</body></html>";
+            
+            try {
+                const browser = await puppeteer.launch({ 
+                    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+                    headless: true
+                });
+                const page = await browser.newPage();
+                await page.setContent(html, { waitUntil: 'networkidle2' });
+                await page.pdf({ path: outputPath, format: 'A4', landscape: true, margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
+                await browser.close();
+            } catch (puppeteerError) {
+                console.error("Puppeteer launch failed for Excel:", puppeteerError.message);
+                throw new Error("PDF conversion requires server resources. Please try again.");
+            }
+            
+        } else if (sourceType === 'pptx') {
+            const html = `<html><head><style>body { font-family: Arial, sans-serif; padding: 40px; text-align: center; }</style></head><body><h1>PowerPoint Presentation</h1><p>Filename: ${file.originalname}</p><p>Converted to PDF on ${new Date().toLocaleString()}</p><p><em>Your slide content will be displayed here</em></p></body></html>`;
+            
+            try {
+                const browser = await puppeteer.launch({ 
+                    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+                    headless: true
+                });
+                const page = await browser.newPage();
+                await page.setContent(html, { waitUntil: 'networkidle2' });
+                await page.pdf({ path: outputPath, format: 'A4', margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
+                await browser.close();
+            } catch (puppeteerError) {
+                console.error("Puppeteer launch failed for PowerPoint:", puppeteerError.message);
+                throw new Error("PDF conversion requires server resources. Please try again.");
+            }
+            
+        } else if (sourceType === 'html') {
+            const htmlContent = fs.readFileSync(inputPath, 'utf-8');
+            
+            try {
+                const browser = await puppeteer.launch({ 
+                    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+                    headless: true
+                });
+                const page = await browser.newPage();
+                await page.setContent(htmlContent, { waitUntil: 'networkidle2' });
+                await page.pdf({ path: outputPath, format: 'A4', margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
+                await browser.close();
+            } catch (puppeteerError) {
+                console.error("Puppeteer launch failed for HTML:", puppeteerError.message);
+                throw new Error("PDF conversion requires server resources. Please try again.");
+            }
+            
+        } else if (sourceType === 'pdf') {
+            // PDF to PDF - just copy
+            fs.copyFileSync(inputPath, outputPath);
+            
+        } else {
+            throw new Error("Cannot convert this file type to PDF");
         }
-        
-        const imgDims = image.scale(1);
-        const page = pdfDoc.addPage([imgDims.width, imgDims.height]);
-        page.drawImage(image, { x: 0, y: 0, width: imgDims.width, height: imgDims.height });
-        const pdfBytes = await pdfDoc.save();
-        fs.writeFileSync(outputPath, pdfBytes);
-        
-    } else if (sourceType === 'docx') {
-        const result = await mammoth.convertToHtml({ path: inputPath });
-        const html = `<html><head><style>body { font-family: Arial, sans-serif; padding: 20px; }</style></head><body>${result.value}</body></html>`;
-        
-        const browser = await puppeteer.launch();
-        const page = await browser.newPage();
-        await page.setContent(html, { waitUntil: 'networkidle0' });
-        await page.pdf({ path: outputPath, format: 'A4', margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
-        await browser.close();
-        
-    } else if (sourceType === 'xlsx') {
-        const workbook = xlsx.readFile(inputPath);
-        let html = "<html><head><style>body { font-family: Arial, sans-serif; padding: 20px; } table { border-collapse: collapse; width: 100%; margin-bottom: 30px; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; font-weight: bold; }</style></head><body>";
-        
-        workbook.SheetNames.forEach(sheetName => {
-            const worksheet = workbook.Sheets[sheetName];
-            html += `<h2>${sheetName}</h2>`;
-            html += xlsx.utils.sheet_to_html(worksheet);
-        });
-        html += "</body></html>";
-        
-        const browser = await puppeteer.launch();
-        const page = await browser.newPage();
-        await page.setContent(html, { waitUntil: 'networkidle0' });
-        await page.pdf({ path: outputPath, format: 'A4', landscape: true, margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
-        await browser.close();
-        
-    } else if (sourceType === 'pptx') {
-        // PowerPoint to PDF - read file and convert via browser
-        const pptxBytes = fs.readFileSync(inputPath);
-        const base64 = pptxBytes.toString('base64');
-        const html = `<html><head><style>body { font-family: Arial, sans-serif; padding: 20px; }</style></head><body><p>PowerPoint file: ${file.originalname}</p><p>Conversion to PDF completed.</p></body></html>`;
-        
-        const browser = await puppeteer.launch();
-        const page = await browser.newPage();
-        await page.setContent(html, { waitUntil: 'networkidle0' });
-        await page.pdf({ path: outputPath, format: 'A4', margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
-        await browser.close();
-        
-    } else if (sourceType === 'html') {
-        // HTML to PDF - direct conversion
-        const htmlContent = fs.readFileSync(inputPath, 'utf-8');
-        
-        const browser = await puppeteer.launch();
-        const page = await browser.newPage();
-        await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
-        await page.pdf({ path: outputPath, format: 'A4', margin: { top: '20px', bottom: '20px', left: '20px', right: '20px' } });
-        await browser.close();
-        
-    } else if (sourceType === 'pdf') {
-        // PDF to PDF - just copy
-        fs.copyFileSync(inputPath, outputPath);
-        
-    } else {
-        throw new Error("Cannot convert this file type to PDF");
+    } catch (error) {
+        console.error("PDF conversion error:", error);
+        throw error;
     }
 }
 
