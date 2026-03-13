@@ -1,0 +1,1 @@
+cd "g:\react\pdf convert\frontend" ; npm run dev
