@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Processing File - CloudConvert</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              light: '#6366f1',
+              DEFAULT: '#4f46e5',
+              dark: '#4338ca',
+            }
+          },
+          animation: {
+            'spin-slow': 'spin 3s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Complex UI Elements -->
+<style data-purpose="progress-ring-styles">
+    /* Custom styling for the SVG progress circle transition */
+    #progress-ring-circle {
+      transition: stroke-dashoffset 0.5s ease-in-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+<style data-purpose="background-animations">
+    /* Subtle background gradient pulse */
+    @keyframes gradient-pulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-bg {
+      background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #f8fafc);
+      background-size: 400% 400%;
+      animation: gradient-pulse 15s ease infinite;
+    }
+  </style>
+</head>
+<body class="animated-bg min-h-screen flex items-center justify-center p-4 antialiased font-sans">
+<!-- BEGIN: ProcessingCard -->
+<main class="w-full max-w-lg" data-purpose="main-conversion-container">
+<section class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100 p-8 md:p-12 text-center">
+<!-- BEGIN: VisualFeedback -->
+<div class="relative flex justify-center items-center mb-8" data-purpose="progress-visuals">
+<!-- Circular Progress Bar Background -->
+<svg class="w-48 h-48 md:w-56 md:h-56" viewbox="0 0 100 100">
+<circle class="text-slate-100" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="8"></circle>
+<!-- Progress Indicator (70%) -->
+<circle class="text-brand" cx="50" cy="50" fill="transparent" id="progress-ring-circle" r="42" stroke="currentColor" stroke-dasharray="264" stroke-dashoffset="79.2" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Centered Spinner Icon -->
+<div class="absolute flex flex-col items-center justify-center">
+<div class="animate-spin-slow mb-2">
+<svg class="w-10 h-10 text-brand" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-3xl font-bold text-slate-800" id="percentage-text">70%</span>
+</div>
+</div>
+<!-- END: VisualFeedback -->
+<!-- BEGIN: StatusText -->
+<div class="space-y-4">
+<h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Converting File...
+        </h1>
+<p class="text-slate-500 font-medium">
+          Please Wait
+        </p>
+<!-- Separator -->
+<div class="w-12 h-1 bg-slate-100 mx-auto rounded-full my-6"></div>
+<div class="flex items-center justify-center space-x-2 text-slate-400 text-sm">
+<!-- Shield Icon -->
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04custom A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span data-purpose="security-subtext">Your file is being securely processed in the cloud.</span>
+</div>
+</div>
+<!-- END: StatusText -->
+<!-- BEGIN: ActionButtons -->
+<div class="mt-10 pt-6 border-t border-slate-50">
+<button class="text-slate-400 hover:text-red-500 text-sm font-semibold transition-colors duration-200" onclick="window.history.back()" type="button">
+          Cancel Conversion
+        </button>
+</div>
+<!-- END: ActionButtons -->
+</section>
+<!-- Footer Branding -->
+<footer class="mt-8 text-center text-slate-400 text-xs">
+<p>© 2023 CloudConvert Studio. All Rights Reserved.</p>
+</footer>
+</main>
+<!-- END: ProcessingCard -->
+<!-- JavaScript for simulating progress updates -->
+<script data-purpose="simulated-logic">
+    // This script merely demonstrates how the progress ring would behave.
+    // In a real application, these values would come from server-sent events or polling.
+    const circle = document.getElementById('progress-ring-circle');
+    const text = document.getElementById('percentage-text');
+    const radius = circle.r.baseVal.value;
+    const circumference = radius * 2 * Math.PI;
+
+    function setProgress(percent) {
+      const offset = circumference - (percent / 100 * circumference);
+      circle.style.strokeDashoffset = offset;
+      text.innerText = `${percent}%`;
+    }
+
+    // Initial set to 70% as requested
+    setProgress(70);
+  </script>
+</body></html>
