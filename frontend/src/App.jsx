@@ -24,7 +24,7 @@ function App() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    if (localStorage.getItem('color-theme') === 'dark') {
       document.documentElement.classList.add('dark');
       setIsDark(true);
     } else {
@@ -146,357 +146,375 @@ function App() {
   const dashOffset = circumference - (progress / 100) * circumference;
 
   return (
-    <div className="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col font-sans">
-      
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold">F</div>
-            <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">FileConvert</span>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            <a className="text-sm font-medium hover:text-primary-600 transition-colors" href="#">Tools</a>
-            <a className="text-sm font-medium hover:text-primary-600 transition-colors" href="#">Pricing</a>
-            <a className="text-sm font-medium hover:text-primary-600 transition-colors" href="#">Support</a>
-          </nav>
-          <div className="flex items-center gap-4">
-            <button onClick={toggleTheme} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 focus:outline-none dark:text-slate-400 dark:hover:bg-slate-800">
-              {isDark ? (
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
-              ) : (
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-              )}
-            </button>
-            <div className="hidden sm:flex items-center gap-2">
-              <button className="px-4 py-2 text-sm font-medium hover:text-primary-600">Login</button>
-              <button className="rounded-full bg-primary-600 px-5 py-2 text-sm font-semibold text-white hover:bg-primary-700 transition-all">Sign Up</button>
-            </div>
+    <div className="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col font-body antialiased relative">
+      <nav className="sticky top-0 z-50 bg-surface border-b border-surface-container-high px-12 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-8">
+          <span className="font-headline font-extrabold text-xl tracking-tight text-primary">FileConvert Pro</span>
+          <div className="hidden lg:flex items-center gap-6">
+            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Tools</a>
+            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Pricing</a>
+            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Enterprise</a>
+            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Support</a>
           </div>
         </div>
-      </header>
+        <div className="flex items-center gap-6">
+          <div className="relative hidden lg:block">
+            <input className="bg-surface-container-low border-none rounded-xl py-2 px-4 text-sm w-64 focus:ring-1 focus:ring-primary text-on-surface" placeholder="Search tools..." type="text"/>
+            <span className="material-symbols-outlined absolute right-3 top-2 text-on-surface-variant text-sm">search</span>
+          </div>
+          <div className="flex items-center gap-4 text-on-surface-variant">
+            <span className="material-symbols-outlined cursor-pointer hover:text-primary" onClick={toggleTheme}>settings</span>
+            <span className="material-symbols-outlined cursor-pointer hover:text-primary">help_outline</span>
+          </div>
+        </div>
+      </nav>
 
-      {/* Ad Banner After Header */}
-      <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 py-4">
+      <div className="bg-surface border-b border-surface-container-high py-4">
         <div className="container mx-auto px-4">
           <AdSenseAd />
         </div>
       </div>
 
-      <main className="flex-grow flex flex-col items-center w-full">
-        
-        {/* ================= STATE: IDLE / UPLOAD ================= */}
-        {status === 'idle' && (
-          <div className="w-full">
-            <section className="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-20">
-              <div className="container mx-auto px-4 text-center">
-                <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-6xl">
-                  Every tool you need to work with <span className="text-primary-600">Files</span> in one place
+      <main className="flex-grow flex flex-col relative w-full items-center">
+        {status === 'idle' && !file && (
+          <div className="w-full relative">
+            <div className="absolute top-0 right-0 w-full h-[600px] hero-gradient pointer-events-none -z-10 opacity-40"></div>
+            <section className="px-6 md:px-12 pt-12 md:pt-20 pb-12 grid lg:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
+              <div>
+                <span className="font-label text-xs tracking-widest text-primary mb-6 block uppercase font-bold">The Kinetic Vault</span>
+                <h1 className="font-headline text-4xl md:text-6xl font-extrabold leading-[1.1] mb-8 tracking-tighter">
+                  Convert with <span className="text-primary">Precision</span> &amp; Speed.
                 </h1>
-                <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-                  Simplify your document workflow with our fast, secure, and easy-to-use file conversion tools. No installation required.
+                <p className="text-on-surface-variant text-lg leading-relaxed max-w-xl mb-12">
+                  A high-performance engine for your professional workflows. Secure, weightless, and built for complex file architectures.
                 </p>
-
-                <div className="mx-auto mt-12 max-w-3xl">
-                  <div className="rounded-3xl bg-white p-6 shadow-2xl dark:bg-slate-800 sm:p-10 border border-slate-100 dark:border-slate-700">
-                    
-                    {!file ? (
-                      <div 
-                        {...getRootProps()} 
-                        className={`dotted-dropzone flex flex-col items-center justify-center py-16 px-4 bg-slate-50 dark:bg-slate-900/50 transition-all hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer ${isDragActive ? 'drag-over border-primary-500' : ''}`}
-                      >
-                        <input {...getInputProps()} />
-                        <svg className="h-16 w-16 text-primary-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"></path>
-                        </svg>
-                        <h3 className="mb-2 text-xl font-bold">Select files to convert</h3>
-                        <p className="mb-6 text-sm text-slate-500">or drop files here</p>
-                        <button type="button" className="rounded-xl bg-primary-600 px-8 py-4 font-bold text-white shadow-lg shadow-primary-500/30 transition-all hover:bg-primary-700 hover:scale-[1.02] active:scale-95">
-                          Choose File
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center space-y-6">
-                        
-                        <div className="w-full text-left">
-                          <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider px-1 mb-2">Selected File</h2>
-                          <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all hover:shadow-md">
-                            <div className="flex items-center gap-4">
-                              <div className="w-10 h-10 bg-primary-100 text-primary-600 dark:bg-primary-900/50 rounded flex items-center justify-center font-bold text-xs uppercase">
-                                {file.name.split('.').pop() || 'FILE'}
-                              </div>
-                              <div>
-                                <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 overflow-hidden text-ellipsis whitespace-nowrap max-w-[200px] sm:max-w-xs">{file.name}</p>
-                                <p className="text-xs text-slate-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
-                              </div>
-                            </div>
-                            <button onClick={(e) => { e.stopPropagation(); setFile(null); }} aria-label="Remove file" className="text-slate-400 hover:text-red-500 p-2 transition-colors">
-                              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-                              </svg>
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col sm:flex-row gap-4 w-full">
-                          <div className="relative flex-1">
-                            <select 
-                              value={targetFormat}
-                              onChange={(e) => setTargetFormat(e.target.value)}
-                              className="w-full h-full rounded-xl border border-slate-200 bg-white py-4 px-4 text-sm font-semibold dark:border-slate-700 dark:bg-slate-800 focus:ring-primary-500 focus:border-primary-500 text-slate-700 dark:text-slate-200"
-                            >
-                              <option disabled>Convert To...</option>
-                              {CONVERSION_OPTIONS.map(opt => (
-                                <option key={opt.id} value={opt.id}>{opt.label}</option>
-                              ))}
-                            </select>
-                          </div>
-                          <button 
-                            onClick={handleConvert}
-                            className="flex-1 rounded-xl bg-primary-600 px-8 py-4 font-bold text-white shadow-lg shadow-primary-500/30 transition-all hover:bg-primary-700 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2"
-                          >
-                            Convert Now
-                            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-                            </svg>
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="mt-6 flex items-center justify-center gap-4 text-xs text-slate-400">
-                      <span className="flex items-center gap-1"><svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path clipRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fillRule="evenodd"></path></svg> Secure SSL Encryption</span>
-                      <span className="flex items-center gap-1"><svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path clipRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fillRule="evenodd"></path></svg> Max file size 50MB</span>
-                    </div>
-
-                    {errorMsg && (
-                      <div className="mt-4 p-4 text-red-700 bg-red-100 border border-red-200 rounded-xl text-sm font-medium">
-                        {errorMsg}
-                      </div>
-                    )}
+                
+                <div className="bg-surface-container-low p-4 rounded-xl flex items-center justify-between gap-4 max-w-lg">
+                  <div className="flex items-center gap-4 px-2">
+                    <span className="material-symbols-outlined text-secondary-fixed-dim">picture_as_pdf</span>
+                    <span className="material-symbols-outlined text-secondary-fixed-dim">image</span>
+                    <span className="material-symbols-outlined text-secondary-fixed-dim">video_library</span>
+                    <span className="material-symbols-outlined text-secondary-fixed-dim">description</span>
+                    <span className="material-symbols-outlined text-secondary-fixed-dim">folder_zip</span>
                   </div>
+                  <button className="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-lg text-primary font-semibold hover:bg-surface-container-highest transition-colors cursor-default">
+                    <span className="material-symbols-outlined text-sm">bolt</span>
+                    Quick Convert
+                  </button>
                 </div>
+              </div>
+              
+              <div className="glass-panel p-8 rounded-[2rem] shadow-2xl relative overflow-hidden h-full flex flex-col">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+                <div className="mb-8">
+                  <h3 className="font-headline text-xl mb-2">Upload Engine</h3>
+                  <p className="text-on-surface-variant text-sm font-label">SUPPORTING OVER 300+ FORMATS</p>
+                </div>
+                
+                <div {...getRootProps()} className="flex-grow bg-surface-container-lowest border-2 border-dashed border-outline-variant/30 rounded-2xl p-12 flex flex-col items-center justify-center text-center group hover:border-primary/50 transition-all cursor-pointer">
+                  <input {...getInputProps()} />
+                  <div className="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <span className="material-symbols-outlined text-4xl text-primary" style={{fontVariationSettings: "'FILL' 1"}}>cloud_upload</span>
+                  </div>
+                  <p className="text-lg font-medium mb-1">Drag and drop files here</p>
+                  <p className="text-on-surface-variant text-sm mb-8">Up to 2GB per file. Private &amp; Encrypted.</p>
+                  <button className="px-8 py-3 bg-surface-container-high hover:bg-surface-bright text-on-surface font-semibold rounded-xl border border-outline-variant/20 transition-all">
+                    Choose File
+                  </button>
+                </div>
+                
+                {errorMsg && (
+                  <div className="mt-4 p-4 text-error bg-error-container/20 border border-error-container/50 rounded-xl text-sm font-medium">
+                    {errorMsg}
+                  </div>
+                )}
               </div>
             </section>
             
-            <section className="py-16 bg-slate-100 dark:bg-slate-800/50 hidden md:block">
-              <div className="container mx-auto px-4 text-center">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Supported Tools</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12 max-w-6xl mx-auto">
-                  
-                  {/* Tool Cards */}
-                  <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800 text-left cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all">
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-900/30">
-                      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" strokeWidth="2"></path></svg>
-                    </div>
-                    <h3 className="text-lg font-bold">JPG to PDF</h3>
-                    <p className="mt-2 text-sm text-slate-500">Convert images to high-quality PDF documents.</p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800 text-left cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all">
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/30">
-                      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeWidth="2"></path></svg>
-                    </div>
-                    <h3 className="text-lg font-bold">Word to PDF</h3>
-                    <p className="mt-2 text-sm text-slate-500">Keep your format when converting DOCX.</p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800 text-left cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all">
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-green-600 dark:bg-green-900/30">
-                      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeWidth="2"></path></svg>
-                    </div>
-                    <h3 className="text-lg font-bold">Excel to PDF</h3>
-                    <p className="mt-2 text-sm text-slate-500">Make spreadsheets easy to read via PDF.</p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800 text-left cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all">
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-900/30">
-                      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" strokeWidth="2"></path></svg>
-                    </div>
-                    <h3 className="text-lg font-bold">PDF to JPG</h3>
-                    <p className="mt-2 text-sm text-slate-500">Extract images from your PDF easily.</p>
-                  </div>
-                  
+            <div className="px-12 my-12 max-w-7xl mx-auto"><div className="gradient-border-faint"></div></div>
+            
+            <section className="px-12 py-20 max-w-7xl mx-auto">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                <div>
+                  <span className="font-label text-xs tracking-widest text-secondary mb-4 block uppercase font-bold">The Toolkit</span>
+                  <h2 className="font-headline text-4xl font-bold">Universal Format Solutions</h2>
                 </div>
+                <a className="text-primary flex items-center gap-2 font-semibold hover:gap-3 transition-all underline underline-offset-8 decoration-primary/30" href="#">
+                    Browse all 300+ tools
+                    <span className="material-symbols-outlined">trending_flat</span>
+                </a>
               </div>
-            </section>
-
-            {/* Ad Space - After Tools Section */}
-            <section className="py-12 bg-white dark:bg-slate-800">
-              <div className="container mx-auto px-4">
-                <AdSenseAd className="my-6" />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="bg-surface-container-low p-8 rounded-3xl hover:bg-surface-container-high transition-all group border border-transparent hover:border-outline-variant/10">
+                  <div className="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+                    <span className="material-symbols-outlined">picture_as_pdf</span>
+                  </div>
+                  <h4 className="text-xl font-bold mb-3">PDF Suite</h4>
+                  <p className="text-on-surface-variant text-sm leading-relaxed mb-6">Compress, merge, split, and sign PDF documents with military-grade security.</p>
+                </div>
+                <div className="bg-surface-container-low p-8 rounded-3xl hover:bg-surface-container-high transition-all group md:col-span-2 relative overflow-hidden border border-transparent hover:border-outline-variant/10">
+                  <div className="relative z-10">
+                    <div className="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">
+                      <span className="material-symbols-outlined">image</span>
+                    </div>
+                    <h4 className="text-xl font-bold mb-3">Image Intelligence</h4>
+                    <p className="text-on-surface-variant text-sm leading-relaxed max-w-sm">Bulk convert HEIC, RAW, and SVG files while preserving EXIF metadata and color profiles.</p>
+                  </div>
+                  <div className="absolute bottom-[-20%] right-[-5%] w-48 h-48 opacity-10 pointer-events-none">
+                    <span className="material-symbols-outlined text-[12rem] text-on-surface" style={{fontVariationSettings: "'FILL' 1"}}>landscape</span>
+                  </div>
+                </div>
+                <div className="bg-surface-container-low p-8 rounded-3xl hover:bg-surface-container-high transition-all group border border-transparent hover:border-outline-variant/10">
+                  <div className="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center mb-6 group-hover:bg-tertiary-container group-hover:text-on-tertiary-container transition-colors">
+                    <span className="material-symbols-outlined">video_library</span>
+                  </div>
+                  <h4 className="text-xl font-bold mb-3">Video Engine</h4>
+                  <p className="text-on-surface-variant text-sm leading-relaxed">Transcode 4K footage into optimized web formats with cloud-accelerated processing.</p>
+                </div>
               </div>
             </section>
           </div>
         )}
 
-        {/* ================= STATE: PROCESSING ================= */}
-        {status === 'processing' && (
-          <div className="animated-bg absolute inset-0 z-40 flex items-center justify-center p-4">
-            <main className="w-full max-w-lg z-50 relative">
-              <section className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden border border-slate-100 p-8 md:p-12 text-center">
-                
-                <div className="relative flex justify-center items-center mb-8">
-                  <svg className="w-48 h-48 md:w-56 md:h-56" viewBox="0 0 100 100">
-                    <circle className="text-slate-200" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" strokeWidth="8"></circle>
-                    <circle 
-                      className="text-brand-DEFAULT" 
-                      id="progress-ring-circle" 
-                      cx="50" cy="50" 
-                      fill="transparent" 
-                      r="42" 
-                      stroke="currentColor" 
-                      strokeWidth="8"
-                      strokeLinecap="round"
-                      strokeDasharray={circumference}
-                      strokeDashoffset={dashOffset}
-                    ></circle>
-                  </svg>
-                  <div className="absolute flex flex-col items-center justify-center">
-                    <div className="animate-spin-slow mb-2">
-                      <svg className="w-10 h-10 text-brand-DEFAULT" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
-                      </svg>
-                    </div>
-                    <span className="text-3xl font-bold text-slate-800">{progress}%</span>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    Converting File...
-                  </h1>
-                  <p className="text-slate-500 font-medium">Please Wait</p>
-                  
-                  <div className="w-12 h-1 bg-slate-200 mx-auto rounded-full my-6"></div>
-                  
-                  <div className="flex items-center justify-center space-x-2 text-slate-400 text-sm">
-                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
-                    <span>Your file is being securely processed in the cloud.</span>
-                  </div>
-                </div>
-
-                <div className="mt-10 pt-6 border-t border-slate-100 text-center">
-                  <button onClick={handleReset} className="text-slate-400 hover:text-red-500 text-sm font-semibold transition-colors duration-200">
-                    Cancel Conversion
-                  </button>
-                </div>
-              </section>
-            </main>
-          </div>
-        )}
-
-        {/* ================= STATE: SUCCESS ================= */}
-        {status === 'success' && (
-          <div className="animate-fade-in w-full flex-grow flex flex-col items-center pt-12 pb-16 px-4 bg-slate-50 dark:bg-slate-900 z-10 relative">
-            <div className="max-w-3xl w-full">
-              
-              <section className="mb-8">
-                <div className="bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-xl flex items-center gap-3 shadow-sm dark:bg-green-900/30 dark:border-green-800 dark:text-green-300">
-                  <span className="text-xl">✅</span>
-                  <p className="font-semibold text-lg">File Converted Successfully!</p>
-                </div>
-              </section>
-
-              <section className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden mb-8 dark:bg-slate-800 dark:border-slate-700">
-                <div className="p-8 flex flex-col md:flex-row items-center gap-8">
-                  
-                  <div className="w-48 h-64 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-center relative shadow-inner overflow-hidden dark:bg-slate-900 dark:border-slate-700">
-                    <div className="h-full w-full flex items-center justify-center">
-                      <svg className="h-20 w-20 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"></path>
-                      </svg>
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 bg-primary-500 text-white text-xs font-bold text-center py-2 uppercase tracking-widest">{targetFormat}</div>
-                  </div>
-
-                  <div className="flex-grow text-center md:text-left">
-                    <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 truncate max-w-sm" title={file?.name}>Converted_{file?.name}</h1>
-                    <p className="text-slate-500 mb-6 flex items-center justify-center md:justify-start gap-2">
-                      <span className="uppercase text-sm font-semibold tracking-wider text-primary-500 bg-primary-50 dark:bg-primary-900/40 px-3 py-1 rounded-full">{targetFormat}</span>
-                      <span className="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>
-                      <span className="text-sm">Ready for download</span>
-                    </p>
-                    
-                    <div className="flex flex-col gap-3">
-                      <button onClick={handleDownload} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-200 dark:shadow-blue-900/20 flex items-center justify-center gap-2 text-lg">
-                        <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-                        </svg>
-                        Download File
-                      </button>
-                      <button onClick={handleReset} className="bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-white text-slate-700 font-semibold py-3 px-8 rounded-xl transition-colors flex items-center justify-center gap-2">
-                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path d="M12 4v16m8-8H4" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-                        </svg>
-                        Convert Another
-                      </button>
-                      {viewUrl && (
-                        <button onClick={handleView} className="bg-transparent hover:bg-slate-50 dark:hover:bg-slate-700/50 text-slate-500 dark:text-slate-300 font-semibold py-3 px-8 rounded-xl transition-colors flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700">
-                          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          Preview Browser
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer of the card */}
-                <div className="bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700 p-6 flex flex-wrap gap-4 justify-center md:justify-start">
-                  <button onClick={() => {
-                        navigator.clipboard.writeText(downloadUrl);
-                        alert("Link copied to clipboard!");
-                      }} 
-                      className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-primary-600 transition-colors"
-                  >
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-                    </svg>
-                    Copy Download Link
-                  </button>
-                </div>
-              </section>
-
-              {/* Ad Space - Success Section */}
-              <section className="mt-12 bg-slate-50 dark:bg-slate-800 rounded-2xl p-8">
-                <AdSenseAd className="my-4" />
-              </section>
+        {status === 'idle' && file && (
+          <div className="w-full flex flex-col items-center justify-center py-16 px-6 md:px-12 max-w-6xl mx-auto">
+            <div className="w-full flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 text-center lg:text-left">
+              <div>
+                <h1 className="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight mb-4 font-headline">Ready for <span className="text-primary">Processing</span></h1>
+                <p className="text-on-surface-variant text-lg max-w-xl">Your files are secured in our kinetic vault. Review your queue and initiate the high-performance conversion engine.</p>
+              </div>
+              <div className="flex items-center gap-4 justify-center">
+                <button onClick={handleReset} className="bg-surface-container-high hover:bg-surface-bright text-on-surface px-6 py-3 rounded-xl flex items-center gap-2 transition-colors">
+                  <span className="material-symbols-outlined">delete</span>
+                  <span className="font-semibold">Clear Queue</span>
+                </button>
+              </div>
             </div>
+
+            <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+              <div className="lg:col-span-2 flex flex-col gap-4">
+                <div className="bg-surface-container hover:bg-surface-container-high p-6 rounded-xl flex items-center gap-6 transition-all group border-l-2 border-primary">
+                  <div className="w-16 h-16 bg-surface-container-lowest flex items-center justify-center rounded-xl text-primary shrink-0">
+                    <span className="material-symbols-outlined text-3xl">insert_drive_file</span>
+                  </div>
+                  <div className="flex-grow min-w-0">
+                    <div className="flex justify-between items-start mb-1 gap-2">
+                      <h3 className="font-bold text-lg text-on-surface truncate">{file.name}</h3>
+                      <span onClick={handleReset} className="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-error transition-all shrink-0">delete</span>
+                    </div>
+                    <div className="flex items-center gap-4 flex-wrap">
+                      <span className="bg-primary-container/10 text-primary-container px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">{file.name.split('.').pop() || 'FILE'}</span>
+                      <span className="text-xs text-on-surface-variant font-medium uppercase tracking-widest">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                      <span className="text-xs text-primary font-bold uppercase tracking-widest">Selected</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-1 border border-outline-variant/10 rounded-xl glass-panel p-8 flex flex-col gap-8 h-full">
+                <div>
+                  <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">Queue Statistics</span>
+                  <div className="mt-6 flex flex-col gap-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-on-surface-variant text-sm font-medium">Total Files</span>
+                      <span className="text-on-surface font-bold">1</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-on-surface-variant text-sm font-medium">Combined Size</span>
+                      <span className="text-on-surface font-bold">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="ghost-divider"></div>
+                <div className="flex flex-col gap-4">
+                  <span className="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Target Format</span>
+                  <div className="relative">
+                    <select value={targetFormat} onChange={(e) => setTargetFormat(e.target.value)} className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-1 focus:ring-primary text-on-surface appearance-none outline-none">
+                      <option disabled>Convert To...</option>
+                      {CONVERSION_OPTIONS.map(opt => (
+                        <option key={opt.id} value={opt.id}>{opt.label}</option>
+                      ))}
+                    </select>
+                    <span className="material-symbols-outlined absolute right-4 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+                  </div>
+                </div>
+                <div className="mt-auto pt-8">
+                  <button onClick={handleConvert} className="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container py-4 rounded-xl flex items-center justify-center gap-3 shadow-xl shadow-primary/10 hover:brightness-110 active:scale-[0.98] transition-all group">
+                    <span className="text-lg font-extrabold">Convert Now</span>
+                    <span className="material-symbols-outlined font-bold group-hover:translate-x-1 transition-transform" style={{fontVariationSettings: "'FILL' 1"}}>bolt</span>
+                  </button>
+                  {errorMsg && (
+                    <p className="text-xs text-center text-error mt-4">{errorMsg}</p>
+                  )}
+                  <p className="text-[10px] text-center text-on-surface-variant/60 mt-4 uppercase tracking-widest">Encrypted SSL/TLS Transfer Active</p>
+                </div>
+              </div>
+            </div>
+            
+            <section className="w-full bg-surface-container-low dark:bg-surface-container-low rounded-2xl p-8 mt-4">
+              <AdSenseAd className="my-2" />
+            </section>
+          </div>
+        )}
+
+        {status === 'processing' && (
+          <div className="flex-grow flex flex-col items-center justify-center px-6 py-12 relative w-full h-full min-h-[60vh]">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+            <div className="max-w-3xl w-full mx-auto">
+              <div className="text-center mb-16">
+                <h1 className="font-headline text-4xl md:text-6xl font-extrabold mb-4 tracking-tighter">
+                  Converting File...
+                </h1>
+                <p className="text-on-surface-variant text-lg font-light tracking-wide max-w-lg mx-auto">
+                  Our high-performance engine is optimizing and re-encoding your data with cryptographic precision.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 place-items-center">
+                <div className="md:col-span-7 glass-panel rounded-full p-12 flex flex-col items-center justify-center border border-outline-variant/10 aspect-square relative group w-[320px] md:w-[360px] max-w-full">
+                  <div className="absolute inset-0 shimmer rounded-full opacity-20 pointer-events-none"></div>
+                  
+                  <div className="relative w-64 h-64 flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-full border border-primary/10 animate-pulse pointer-events-none"></div>
+                    <div className="absolute inset-4 rounded-full border border-dashed border-outline-variant/30 rotate-12 pointer-events-none"></div>
+                    
+                    <svg className="w-full h-full progress-ring" viewBox="0 0 100 100">
+                      <circle className="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" strokeWidth="6"></circle>
+                      <circle className="text-primary progress-ring-circle" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" strokeDasharray={circumference} strokeDashoffset={dashOffset} strokeLinecap="round" strokeWidth="6"></circle>
+                    </svg>
+                    
+                    <div className="absolute flex flex-col items-center">
+                      <span className="font-headline text-5xl font-extrabold text-on-surface">{progress}<span className="text-primary text-2xl">%</span></span>
+                      <span className="text-label-sm font-label uppercase tracking-widest text-outline text-[10px] mt-1">Status: Active</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="md:col-span-5 flex flex-col gap-6 w-full">
+                  <div className="bg-surface-container-high rounded-xl p-8 flex flex-col justify-between h-auto">
+                    <div>
+                      <span className="text-label-sm font-label uppercase tracking-widest text-outline text-[10px] mb-4 block">Current Task</span>
+                      <div className="flex items-start gap-4">
+                        <div className="p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/20 shrink-0">
+                          <span className="material-symbols-outlined text-primary-fixed-dim" style={{fontVariationSettings: "'FILL' 1"}}>insert_drive_file</span>
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-bold text-on-surface leading-tight truncate">{file?.name || 'File'}</h3>
+                          <p className="text-xs text-on-surface-variant mt-1">{file ? (file.size / 1024 / 1024).toFixed(2) : 0} MB • to {targetFormat}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-tertiary text-xl" style={{fontVariationSettings: "'FILL' 1"}}>verified_user</span>
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-on-surface">AES-256 Encrypted</h4>
+                      <p className="text-[11px] text-on-surface-variant uppercase tracking-tighter">End-to-end secure tunnel active</p>
+                    </div>
+                  </div>
+                  <button onClick={handleReset} className="mt-auto group flex items-center justify-center gap-3 p-5 rounded-xl border border-error/20 hover:bg-error/10 transition-all duration-300">
+                    <span className="material-symbols-outlined text-error group-hover:rotate-90 transition-transform">close</span>
+                    <span className="font-bold text-error tracking-wide">Cancel Process</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {status === 'success' && (
+          <div className="flex-grow w-full py-16 px-6 md:px-12 max-w-5xl mx-auto flex flex-col animate-fade-in relative z-10">
+            <div className="mb-12 text-center lg:text-left">
+              <div className="inline-flex items-center gap-3 px-4 py-2 bg-secondary-container/10 text-secondary-fixed-dim rounded-full mb-6 border border-secondary-fixed-dim/20">
+                <span className="material-symbols-outlined text-sm" style={{fontVariationSettings: "'FILL' 1"}}>check_circle</span>
+                <span className="text-xs font-label tracking-widest font-bold uppercase">Conversion Complete</span>
+              </div>
+              <h1 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Your file is ready.</h1>
+              <p className="text-on-surface-variant text-lg max-w-xl">High-precision optimization applied. Your file has been converted with 0% data loss and maximum security.</p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-8 glass-panel rounded-xl p-8 md:p-12 border border-outline-variant/15 flex flex-col items-center justify-center text-center">
+                <div className="relative mb-8">
+                  <div className="absolute -inset-4 bg-primary/20 blur-3xl rounded-full pointer-events-none"></div>
+                  <div className="relative bg-surface-container-highest p-8 rounded-xl shadow-2xl border border-surface-bright">
+                    <span className="material-symbols-outlined text-7xl text-primary" style={{fontVariationSettings: "'FILL' 1"}}>insert_drive_file</span>
+                  </div>
+                </div>
+                <h3 className="font-headline text-2xl font-bold mb-1 break-all">{file?.name.split('.')[0]}.{targetFormat}</h3>
+                <p className="text-on-surface-variant font-label text-xs tracking-widest uppercase mb-8">Converted Document</p>
+                <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
+                  <button onClick={handleDownload} className="flex-1 bg-gradient-to-br from-primary to-primary-container text-on-primary-container h-14 rounded-xl font-bold flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
+                    <span className="material-symbols-outlined">download</span>
+                    Download File
+                  </button>
+                  {viewUrl && (
+                  <button onClick={handleView} className="flex-none bg-surface-container-high text-on-surface hover:bg-surface-bright h-14 px-6 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all">
+                    <span className="material-symbols-outlined">visibility</span>
+                    Preview
+                  </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col gap-6">
+                <div className="bg-surface-container-low rounded-xl p-6 border border-outline-variant/15">
+                  <h4 className="font-headline font-bold mb-4 flex items-center gap-2">
+                    <span className="material-symbols-outlined text-primary text-xl">share</span>
+                    Share Securely
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="bg-surface-container-lowest border border-outline-variant/10 p-3 rounded-lg flex items-center justify-between">
+                      <span className="text-xs text-on-surface-variant truncate mr-4">Direct Link Ready</span>
+                      <button onClick={() => { navigator.clipboard.writeText(downloadUrl); alert('Link copied!'); }} className="text-primary hover:text-primary-fixed-dim flex items-center gap-1 text-[10px] sm:text-xs font-bold shrink-0">
+                        <span className="material-symbols-outlined text-sm">content_copy</span>
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-surface-container-low rounded-xl p-6 border border-outline-variant/15 flex-grow">
+                  <h4 className="font-headline font-bold mb-4">Workflow</h4>
+                  <button onClick={handleReset} className="w-full bg-surface-container-high hover:bg-surface-bright text-on-surface p-4 rounded-xl flex items-center gap-4 group transition-all mb-4">
+                    <div className="bg-primary/10 text-primary p-2 rounded-lg group-hover:bg-primary group-hover:text-on-primary transition-all">
+                      <span className="material-symbols-outlined">add_circle</span>
+                    </div>
+                    <div className="text-left">
+                      <p className="text-sm font-bold">Convert Another</p>
+                      <p className="text-[10px] text-on-surface-variant uppercase tracking-tighter">Start a new session</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <section className="mt-12 bg-surface-container-lowest rounded-2xl p-8 mx-auto w-full max-w-5xl">
+              <AdSenseAd className="my-4" />
+            </section>
           </div>
         )}
       </main>
 
-      {/* Footer Main */}
-      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 py-12 mt-auto relative z-10">
-        
-        {/* Ad Banner - Footer Top */}
-        <div className="border-b border-slate-100 dark:border-slate-700 mb-8 pb-8">
-          <div className="container mx-auto px-4">
-            <AdSenseAd 
-              slot="2642450797"
-              format="auto"
-              fullWidthResponsive={true}
-              className="my-4"
-            />
-          </div>
+      <footer className="bg-surface-container-lowest border-t border-surface-container-high px-12 py-12 mt-auto">
+        <div className="container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-8 pb-8 border-b border-surface-container-high">
+          <AdSenseAd slot="2642450797" format="auto" fullWidthResponsive={true} className="w-full text-center" />
         </div>
-
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2 mb-4 md:mb-0">
-              <div className="h-6 w-6 rounded-md bg-primary-600 flex items-center justify-center text-white text-xs font-bold">F</div>
-              <span className="text-sm font-bold text-slate-900 dark:text-white">FileConvert Inc.</span>
-            </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">© 2026 FileConvert Inc. All rights reserved.</p>
-            <div className="flex gap-6 text-sm">
-              <span className="text-slate-400 hover:text-primary-600 cursor-pointer">Privacy Policy</span>
-              <span className="text-slate-400 hover:text-primary-600 cursor-pointer">Terms of Service</span>
-            </div>
+        <div className="container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+          <div className="max-w-xs">
+            <p className="font-headline font-extrabold text-lg text-on-surface mb-2">FileConvert Pro</p>
+            <p className="text-on-surface-variant text-sm leading-relaxed">© 2026 FileConvert Pro. High-tech conversion suite.</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-4">
+            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentations</a>
+            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
           </div>
         </div>
       </footer>
-      
     </div>
   );
 }

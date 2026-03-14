@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#2d3449",
+              "primary-fixed-dim": "#d0bcff",
+              "tertiary": "#ffb869",
+              "on-secondary-fixed": "#001f24",
+              "tertiary-container": "#ca801e",
+              "on-error-container": "#ffdad6",
+              "on-tertiary": "#482900",
+              "surface-dim": "#0b1326",
+              "secondary-container": "#00e3fd",
+              "inverse-surface": "#dae2fd",
+              "primary-fixed": "#e9ddff",
+              "surface": "#0b1326",
+              "on-primary-fixed": "#23005c",
+              "on-primary-fixed-variant": "#5516be",
+              "on-surface": "#dae2fd",
+              "error-container": "#93000a",
+              "surface-container-low": "#131b2e",
+              "error": "#ffb4ab",
+              "surface-variant": "#2d3449",
+              "tertiary-fixed": "#ffdcbb",
+              "surface-bright": "#31394d",
+              "on-secondary": "#00363d",
+              "secondary-fixed-dim": "#00daf3",
+              "outline-variant": "#494454",
+              "on-secondary-container": "#00616d",
+              "secondary": "#bdf4ff",
+              "surface-container-lowest": "#060e20",
+              "on-tertiary-fixed-variant": "#673d00",
+              "outline": "#958ea0",
+              "on-primary": "#3c0091",
+              "inverse-on-surface": "#283044",
+              "surface-container": "#171f33",
+              "on-tertiary-container": "#3f2300",
+              "background": "#0b1326",
+              "on-error": "#690005",
+              "on-primary-container": "#340080",
+              "on-surface-variant": "#cbc3d7",
+              "on-tertiary-fixed": "#2c1700",
+              "surface-container-high": "#222a3d",
+              "inverse-primary": "#6d3bd7",
+              "secondary-fixed": "#9cf0ff",
+              "on-background": "#dae2fd",
+              "tertiary-fixed-dim": "#ffb869",
+              "primary-container": "#a078ff",
+              "primary": "#d0bcff",
+              "surface-tint": "#d0bcff",
+              "on-secondary-fixed-variant": "#004f58"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .glass-panel {
+        background: rgba(45, 52, 73, 0.6);
+        backdrop-filter: blur(20px);
+      }
+      .gradient-action {
+        background: linear-gradient(135deg, #d0bcff 0%, #a078ff 100%);
+      }
+      .ghost-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, #222a3d 50%, transparent 100%);
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface border-b border-surface-container-high px-12 py-4 flex items-center justify-between sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="font-headline font-extrabold text-xl tracking-tight text-primary">FileConvert Pro</span>
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Tools</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Enterprise</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">help_outline</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">account_circle</span>
+</div>
+<button class="gradient-action text-on-primary-container px-6 py-2 rounded-xl font-semibold text-sm hover:brightness-110 transition-all">
+                Get Started
+            </button>
+</div>
+</nav>
+<!-- Main Content: Kinetic Vault Flow -->
+<main class="flex-grow container mx-auto px-12 py-16 max-w-5xl">
+<!-- Success Header -->
+<div class="mb-12 text-center lg:text-left">
+<div class="inline-flex items-center gap-3 px-4 py-2 bg-secondary-container/10 text-secondary-fixed-dim rounded-full mb-6 border border-secondary-fixed-dim/20">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs font-label tracking-widest font-bold uppercase">Conversion Complete</span>
+</div>
+<h1 class="font-headline text-5xl font-extrabold tracking-tight mb-4">Your file is ready.</h1>
+<p class="text-on-surface-variant text-lg max-w-xl">High-precision optimization applied. Your file has been converted with 0% data loss and maximum security.</p>
+</div>
+<!-- Bento Layout: File Details and Actions -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Primary Card: Download & Preview -->
+<div class="lg:col-span-8 glass-panel rounded-xl p-8 border border-outline-variant/15 flex flex-col items-center justify-center min-h-[400px]">
+<div class="relative mb-8">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="relative bg-surface-container-highest p-8 rounded-xl shadow-2xl">
+<span class="material-symbols-outlined text-7xl text-primary" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-1">Final_Report_Q4_Optimized.pdf</h3>
+<p class="text-on-surface-variant font-label text-xs tracking-widest uppercase mb-8">2.4 MB • PDF Document</p>
+<div class="flex flex-col sm:flex-row gap-4 w-full max-w-md">
+<button class="flex-1 gradient-action text-on-primary-container h-14 rounded-xl font-bold flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">download</span>
+                        Download File
+                    </button>
+<button class="flex-none bg-surface-container-high text-on-surface hover:bg-surface-bright h-14 px-6 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined">visibility</span>
+                        Preview
+                    </button>
+</div>
+</div>
+<!-- Secondary Card: Tools & Shortcuts -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Share & Link Card -->
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/15">
+<h4 class="font-headline font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">share</span>
+                        Share Securely
+                    </h4>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest border border-outline-variant/10 p-3 rounded-lg flex items-center justify-between">
+<span class="text-xs text-on-surface-variant truncate mr-4">fcp.pro/s/9v2x-r8k2-m0q1</span>
+<button class="text-primary hover:text-primary-fixed-dim flex items-center gap-1 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+                                Copy
+                            </button>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-high hover:bg-surface-bright p-2 rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="flex-1 bg-surface-container-high hover:bg-surface-bright p-2 rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="flex-1 bg-surface-container-high hover:bg-surface-bright p-2 rounded-lg text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">cloud_upload</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Next Action Card -->
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/15 flex-grow">
+<h4 class="font-headline font-bold mb-4">Workflow</h4>
+<button class="w-full bg-surface-container-high hover:bg-surface-bright text-on-surface p-4 rounded-xl flex items-center gap-4 group transition-all mb-4">
+<div class="bg-primary/10 text-primary p-2 rounded-lg group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+</div>
+<div class="text-left">
+<p class="text-sm font-bold">Convert Another File</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Start a new session</p>
+</div>
+</button>
+<div class="ghost-divider my-6"></div>
+<div class="space-y-3">
+<p class="text-[10px] font-label tracking-widest text-on-surface-variant uppercase font-bold">Recent Tools</p>
+<div class="flex flex-wrap gap-2">
+<div class="bg-surface-container-highest px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-2 hover:bg-surface-bright cursor-pointer border border-outline-variant/10">
+<span class="material-symbols-outlined text-sm">image</span> Merge
+                            </div>
+<div class="bg-surface-container-highest px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-2 hover:bg-surface-bright cursor-pointer border border-outline-variant/10">
+<span class="material-symbols-outlined text-sm">video_library</span> Compress
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ToolBar Section -->
+<div class="mt-16 bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 flex flex-wrap items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-xl">image</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-surface-container-low flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-xl">video_library</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">description</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">folder_zip</span>
+</div>
+</div>
+<div>
+<p class="font-headline font-bold text-sm">Quick Toolkit</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">5 tools active</p>
+</div>
+</div>
+<button class="bg-primary/10 text-primary px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">bolt</span>
+                Quick Convert
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-surface-container-high px-12 py-12">
+<div class="container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="max-w-xs">
+<p class="font-headline font-extrabold text-lg text-on-surface mb-2">FileConvert Pro</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">© 2024 FileConvert Pro. High-tech conversion suite.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-4">
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentation</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+</body></html>
