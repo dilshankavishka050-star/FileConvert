@@ -1,6 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
-import AdSenseAd from './components/AdSenseAd';
 import './index.css';
 
 const CONVERSION_OPTIONS = [
@@ -146,20 +145,21 @@ function App() {
   const dashOffset = circumference - (progress / 100) * circumference;
 
   return (
-    <div className="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col font-body antialiased relative">
-      <nav className="sticky top-0 z-50 bg-surface border-b border-surface-container-high px-12 py-4 flex items-center justify-between">
+    <div className="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col font-body antialiased">
+      {/* Top Navigation Bar */}
+      <nav className="bg-surface-container-low px-12 py-4 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-8">
-          <span className="font-headline font-extrabold text-xl tracking-tight text-primary">FileConvert Pro</span>
-          <div className="hidden lg:flex items-center gap-6">
-            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Tools</a>
-            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Pricing</a>
-            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Enterprise</a>
-            <a className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Support</a>
+          <span className="text-xl font-extrabold tracking-tight text-primary">FileConvert Pro</span>
+          <div className="hidden md:flex items-center gap-6">
+            <a className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Tools</a>
+            <a className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+            <a className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Enterprise</a>
+            <a className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
           </div>
         </div>
         <div className="flex items-center gap-6">
           <div className="relative hidden lg:block">
-            <input className="bg-surface-container-low border-none rounded-xl py-2 px-4 text-sm w-64 focus:ring-1 focus:ring-primary text-on-surface" placeholder="Search tools..." type="text"/>
+            <input className="bg-surface-container-lowest border-none rounded-xl py-2 px-4 text-sm w-64 focus:ring-1 focus:ring-primary text-on-surface" placeholder="Search tools..." type="text"/>
             <span className="material-symbols-outlined absolute right-3 top-2 text-on-surface-variant text-sm">search</span>
           </div>
           <div className="flex items-center gap-4 text-on-surface-variant">
@@ -169,138 +169,93 @@ function App() {
         </div>
       </nav>
 
-      <div className="bg-surface border-b border-surface-container-high py-4">
-        <div className="container mx-auto px-4">
-          <AdSenseAd />
-        </div>
-      </div>
-
-      <main className="flex-grow flex flex-col relative w-full items-center">
+      <main className="flex-grow flex flex-col items-center justify-center py-16 px-12">
         {status === 'idle' && !file && (
-          <div className="w-full relative">
-            <div className="absolute top-0 right-0 w-full h-[600px] hero-gradient pointer-events-none -z-10 opacity-40"></div>
-            <section className="px-6 md:px-12 pt-12 md:pt-20 pb-12 grid lg:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
+          <div className="w-full max-w-5xl">
+            {/* Header Section */}
+            <div className="mb-16 text-center lg:text-left flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
               <div>
-                <span className="font-label text-xs tracking-widest text-primary mb-6 block uppercase font-bold">The Kinetic Vault</span>
-                <h1 className="font-headline text-4xl md:text-6xl font-extrabold leading-[1.1] mb-8 tracking-tighter">
-                  Convert with <span className="text-primary">Precision</span> &amp; Speed.
-                </h1>
-                <p className="text-on-surface-variant text-lg leading-relaxed max-w-xl mb-12">
-                  A high-performance engine for your professional workflows. Secure, weightless, and built for complex file architectures.
-                </p>
-                
-                <div className="bg-surface-container-low p-4 rounded-xl flex items-center justify-between gap-4 max-w-lg">
-                  <div className="flex items-center gap-4 px-2">
-                    <span className="material-symbols-outlined text-secondary-fixed-dim">picture_as_pdf</span>
-                    <span className="material-symbols-outlined text-secondary-fixed-dim">image</span>
-                    <span className="material-symbols-outlined text-secondary-fixed-dim">video_library</span>
-                    <span className="material-symbols-outlined text-secondary-fixed-dim">description</span>
-                    <span className="material-symbols-outlined text-secondary-fixed-dim">folder_zip</span>
-                  </div>
-                  <button className="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-lg text-primary font-semibold hover:bg-surface-container-highest transition-colors cursor-default">
-                    <span className="material-symbols-outlined text-sm">bolt</span>
-                    Quick Convert
-                  </button>
-                </div>
+                <h1 className="text-5xl font-extrabold text-on-surface tracking-tight mb-4">Ready for <span className="text-primary">Processing</span></h1>
+                <p className="text-on-surface-variant text-lg max-w-xl">Transform your files with our high-performance conversion engine. Secure, reliable, and blazingly fast.</p>
               </div>
-              
-              <div className="glass-panel p-8 rounded-[2rem] shadow-2xl relative overflow-hidden h-full flex flex-col">
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
-                <div className="mb-8">
-                  <h3 className="font-headline text-xl mb-2">Upload Engine</h3>
-                  <p className="text-on-surface-variant text-sm font-label">SUPPORTING OVER 300+ FORMATS</p>
+            </div>
+
+            {/* Upload Area */}
+            <div className="glass-panel p-12 rounded-2xl border border-outline-variant/10 flex flex-col items-center justify-center text-center mb-12">
+              <div {...getRootProps()} className="flex-grow bg-surface-container-lowest border-2 border-dashed border-outline-variant/30 rounded-2xl p-12 flex flex-col items-center justify-center text-center group hover:border-primary/50 transition-all cursor-pointer w-full">
+                <input {...getInputProps()} />
+                <div className="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <span className="material-symbols-outlined text-4xl text-primary" style={{fontVariationSettings: "'FILL' 1"}}>cloud_upload</span>
                 </div>
-                
-                <div {...getRootProps()} className="flex-grow bg-surface-container-lowest border-2 border-dashed border-outline-variant/30 rounded-2xl p-12 flex flex-col items-center justify-center text-center group hover:border-primary/50 transition-all cursor-pointer">
-                  <input {...getInputProps()} />
-                  <div className="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    <span className="material-symbols-outlined text-4xl text-primary" style={{fontVariationSettings: "'FILL' 1"}}>cloud_upload</span>
-                  </div>
-                  <p className="text-lg font-medium mb-1">Drag and drop files here</p>
-                  <p className="text-on-surface-variant text-sm mb-8">Up to 2GB per file. Private &amp; Encrypted.</p>
-                  <button className="px-8 py-3 bg-surface-container-high hover:bg-surface-bright text-on-surface font-semibold rounded-xl border border-outline-variant/20 transition-all">
-                    Choose File
-                  </button>
-                </div>
-                
-                {errorMsg && (
-                  <div className="mt-4 p-4 text-error bg-error-container/20 border border-error-container/50 rounded-xl text-sm font-medium">
-                    {errorMsg}
-                  </div>
-                )}
+                <p className="text-lg font-medium mb-1">Drag and drop files here</p>
+                <p className="text-on-surface-variant text-sm mb-8">Up to 2GB per file. Private &amp; Encrypted.</p>
+                <button className="px-8 py-3 bg-surface-container-high hover:bg-surface-bright text-on-surface font-semibold rounded-xl border border-outline-variant/20 transition-all">
+                  Choose File
+                </button>
               </div>
-            </section>
-            
-            <div className="px-12 my-12 max-w-7xl mx-auto"><div className="gradient-border-faint"></div></div>
-            
-            <section className="px-12 py-20 max-w-7xl mx-auto">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-                <div>
-                  <span className="font-label text-xs tracking-widest text-secondary mb-4 block uppercase font-bold">The Toolkit</span>
-                  <h2 className="font-headline text-4xl font-bold">Universal Format Solutions</h2>
+              {errorMsg && (
+                <div className="mt-4 p-4 text-error bg-error-container/20 border border-error-container/50 rounded-xl text-sm font-medium w-full">
+                  {errorMsg}
                 </div>
-                <a className="text-primary flex items-center gap-2 font-semibold hover:gap-3 transition-all underline underline-offset-8 decoration-primary/30" href="#">
-                    Browse all 300+ tools
-                    <span className="material-symbols-outlined">trending_flat</span>
-                </a>
+              )}
+            </div>
+
+            {/* Contextual ToolBar */}
+            <div className="bg-surface-container-low p-4 rounded-full flex items-center justify-between px-8 border border-outline-variant/5">
+              <div className="flex items-center gap-6">
+                <div className="flex -space-x-2">
+                  <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center ring-2 ring-surface">
+                    <span className="material-symbols-outlined text-on-secondary-container text-xs">picture_as_pdf</span>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center ring-2 ring-surface">
+                    <span className="material-symbols-outlined text-on-tertiary-container text-xs">image</span>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center ring-2 ring-surface">
+                    <span className="material-symbols-outlined text-on-surface-variant text-xs">video_library</span>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center ring-2 ring-surface">
+                    <span className="material-symbols-outlined text-on-surface-variant text-xs">description</span>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-on-surface-variant uppercase tracking-widest border-l border-outline-variant/20 pl-6">300+ Format Support</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div className="bg-surface-container-low p-8 rounded-3xl hover:bg-surface-container-high transition-all group border border-transparent hover:border-outline-variant/10">
-                  <div className="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
-                    <span className="material-symbols-outlined">picture_as_pdf</span>
-                  </div>
-                  <h4 className="text-xl font-bold mb-3">PDF Suite</h4>
-                  <p className="text-on-surface-variant text-sm leading-relaxed mb-6">Compress, merge, split, and sign PDF documents with military-grade security.</p>
-                </div>
-                <div className="bg-surface-container-low p-8 rounded-3xl hover:bg-surface-container-high transition-all group md:col-span-2 relative overflow-hidden border border-transparent hover:border-outline-variant/10">
-                  <div className="relative z-10">
-                    <div className="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">
-                      <span className="material-symbols-outlined">image</span>
-                    </div>
-                    <h4 className="text-xl font-bold mb-3">Image Intelligence</h4>
-                    <p className="text-on-surface-variant text-sm leading-relaxed max-w-sm">Bulk convert HEIC, RAW, and SVG files while preserving EXIF metadata and color profiles.</p>
-                  </div>
-                  <div className="absolute bottom-[-20%] right-[-5%] w-48 h-48 opacity-10 pointer-events-none">
-                    <span className="material-symbols-outlined text-[12rem] text-on-surface" style={{fontVariationSettings: "'FILL' 1"}}>landscape</span>
-                  </div>
-                </div>
-                <div className="bg-surface-container-low p-8 rounded-3xl hover:bg-surface-container-high transition-all group border border-transparent hover:border-outline-variant/10">
-                  <div className="w-12 h-12 bg-surface-container-highest rounded-xl flex items-center justify-center mb-6 group-hover:bg-tertiary-container group-hover:text-on-tertiary-container transition-colors">
-                    <span className="material-symbols-outlined">video_library</span>
-                  </div>
-                  <h4 className="text-xl font-bold mb-3">Video Engine</h4>
-                  <p className="text-on-surface-variant text-sm leading-relaxed">Transcode 4K footage into optimized web formats with cloud-accelerated processing.</p>
-                </div>
-              </div>
-            </section>
+              <button className="flex items-center gap-2 text-primary hover:text-primary-fixed transition-colors">
+                <span className="text-sm font-bold uppercase tracking-widest">Quick Convert</span>
+                <span className="material-symbols-outlined text-sm" style={{fontVariationSettings: "'FILL' 1"}}>bolt</span>
+              </button>
+            </div>
           </div>
         )}
 
         {status === 'idle' && file && (
-          <div className="w-full flex flex-col items-center justify-center py-16 px-6 md:px-12 max-w-6xl mx-auto">
-            <div className="w-full flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 text-center lg:text-left">
+          <div className="w-full max-w-5xl">
+            {/* Header Section */}
+            <div className="mb-16 text-center lg:text-left flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
               <div>
-                <h1 className="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight mb-4 font-headline">Ready for <span className="text-primary">Processing</span></h1>
+                <h1 className="text-5xl font-extrabold text-on-surface tracking-tight mb-4">Ready for <span className="text-primary">Processing</span></h1>
                 <p className="text-on-surface-variant text-lg max-w-xl">Your files are secured in our kinetic vault. Review your queue and initiate the high-performance conversion engine.</p>
               </div>
-              <div className="flex items-center gap-4 justify-center">
+              <div className="flex items-center gap-4">
                 <button onClick={handleReset} className="bg-surface-container-high hover:bg-surface-bright text-on-surface px-6 py-3 rounded-xl flex items-center gap-2 transition-colors">
-                  <span className="material-symbols-outlined">delete</span>
-                  <span className="font-semibold">Clear Queue</span>
+                  <span className="material-symbols-outlined">add</span>
+                  <span className="font-semibold">Add Files</span>
                 </button>
               </div>
             </div>
 
-            <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            {/* File List: Bento Grid Pattern */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+              {/* Main File Queue (Span 2) */}
               <div className="lg:col-span-2 flex flex-col gap-4">
+                {/* File Item */}
                 <div className="bg-surface-container hover:bg-surface-container-high p-6 rounded-xl flex items-center gap-6 transition-all group border-l-2 border-primary">
                   <div className="w-16 h-16 bg-surface-container-lowest flex items-center justify-center rounded-xl text-primary shrink-0">
                     <span className="material-symbols-outlined text-3xl">insert_drive_file</span>
                   </div>
-                  <div className="flex-grow min-w-0">
-                    <div className="flex justify-between items-start mb-1 gap-2">
-                      <h3 className="font-bold text-lg text-on-surface truncate">{file.name}</h3>
-                      <span onClick={handleReset} className="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-error transition-all shrink-0">delete</span>
+                  <div className="flex-grow">
+                    <div className="flex justify-between items-start mb-1">
+                      <h3 className="font-bold text-lg text-on-surface">{file.name}</h3>
+                      <span onClick={handleReset} className="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer hover:text-error transition-all">delete</span>
                     </div>
                     <div className="flex items-center gap-4 flex-wrap">
                       <span className="bg-primary-container/10 text-primary-container px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">{file.name.split('.').pop() || 'FILE'}</span>
@@ -311,49 +266,52 @@ function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-1 border border-outline-variant/10 rounded-xl glass-panel p-8 flex flex-col gap-8 h-full">
-                <div>
-                  <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">Queue Statistics</span>
-                  <div className="mt-6 flex flex-col gap-4">
-                    <div className="flex justify-between items-center">
-                      <span className="text-on-surface-variant text-sm font-medium">Total Files</span>
-                      <span className="text-on-surface font-bold">1</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-on-surface-variant text-sm font-medium">Combined Size</span>
-                      <span className="text-on-surface font-bold">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+              {/* Summary Panel (Sidebar Style) */}
+              <div className="lg:col-span-1">
+                <div className="glass-panel p-8 rounded-xl border border-outline-variant/10 flex flex-col gap-8 h-full">
+                  <div>
+                    <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">Queue Statistics</span>
+                    <div className="mt-6 flex flex-col gap-4">
+                      <div className="flex justify-between items-center">
+                        <span className="text-on-surface-variant text-sm font-medium">Total Files</span>
+                        <span className="text-on-surface font-bold">1</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-on-surface-variant text-sm font-medium">Combined Size</span>
+                        <span className="text-on-surface font-bold">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-on-surface-variant text-sm font-medium">Est. Time</span>
+                        <span className="text-on-surface font-bold">< 10s</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="ghost-divider"></div>
-                <div className="flex flex-col gap-4">
-                  <span className="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Target Format</span>
-                  <div className="relative">
-                    <select value={targetFormat} onChange={(e) => setTargetFormat(e.target.value)} className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-1 focus:ring-primary text-on-surface appearance-none outline-none">
-                      <option disabled>Convert To...</option>
-                      {CONVERSION_OPTIONS.map(opt => (
-                        <option key={opt.id} value={opt.id}>{opt.label}</option>
-                      ))}
-                    </select>
-                    <span className="material-symbols-outlined absolute right-4 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+                  <div className="ghost-divider"></div>
+                  <div className="flex flex-col gap-4">
+                    <span className="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Target Format</span>
+                    <div className="relative">
+                      <select value={targetFormat} onChange={(e) => setTargetFormat(e.target.value)} className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-1 focus:ring-primary text-on-surface appearance-none outline-none">
+                        <option disabled>Convert To...</option>
+                        {CONVERSION_OPTIONS.map(opt => (
+                          <option key={opt.id} value={opt.id}>{opt.label}</option>
+                        ))}
+                      </select>
+                      <span className="material-symbols-outlined absolute right-4 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
                   </div>
-                </div>
-                <div className="mt-auto pt-8">
-                  <button onClick={handleConvert} className="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container py-4 rounded-xl flex items-center justify-center gap-3 shadow-xl shadow-primary/10 hover:brightness-110 active:scale-[0.98] transition-all group">
-                    <span className="text-lg font-extrabold">Convert Now</span>
-                    <span className="material-symbols-outlined font-bold group-hover:translate-x-1 transition-transform" style={{fontVariationSettings: "'FILL' 1"}}>bolt</span>
-                  </button>
-                  {errorMsg && (
-                    <p className="text-xs text-center text-error mt-4">{errorMsg}</p>
-                  )}
-                  <p className="text-[10px] text-center text-on-surface-variant/60 mt-4 uppercase tracking-widest">Encrypted SSL/TLS Transfer Active</p>
+                  <div className="mt-auto pt-8">
+                    <button onClick={handleConvert} className="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container py-4 rounded-xl flex items-center justify-center gap-3 shadow-xl shadow-primary/10 hover:brightness-110 active:scale-[0.98] transition-all group">
+                      <span className="text-lg font-extrabold">Convert Now</span>
+                      <span className="material-symbols-outlined font-bold group-hover:translate-x-1 transition-transform" style={{fontVariationSettings: "'FILL' 1"}}>bolt</span>
+                    </button>
+                    {errorMsg && (
+                      <p className="text-xs text-center text-error mt-4">{errorMsg}</p>
+                    )}
+                    <p className="text-[10px] text-center text-on-surface-variant/60 mt-4 uppercase tracking-widest">Encrypted SSL/TLS Transfer Active</p>
+                  </div>
                 </div>
               </div>
             </div>
-            
-            <section className="w-full bg-surface-container-low dark:bg-surface-container-low rounded-2xl p-8 mt-4">
-              <AdSenseAd className="my-2" />
-            </section>
           </div>
         )}
 
@@ -499,19 +457,18 @@ function App() {
       </main>
 
       <footer className="bg-surface-container-lowest border-t border-surface-container-high px-12 py-12 mt-auto">
-        <div className="container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-8 pb-8 border-b border-surface-container-high">
-          <AdSenseAd slot="2642450797" format="auto" fullWidthResponsive={true} className="w-full text-center" />
-        </div>
         <div className="container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div className="max-w-xs">
-            <p className="font-headline font-extrabold text-lg text-on-surface mb-2">FileConvert Pro</p>
+            <p className="font-extrabold text-lg text-on-surface mb-2">FileConvert Pro</p>
             <p className="text-on-surface-variant text-sm leading-relaxed">© 2026 FileConvert Pro. High-tech conversion suite.</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-4">
-            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
-            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
-            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentations</a>
-            <a className="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+            <a className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentation</a>
+            <a className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+            <a className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a>
+            <a className="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
           </div>
         </div>
       </footer>
