@@ -1,80 +1,136 @@
+/* =========================================================
+   Global Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  scroll-behavior: smooth;
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+/* =========================================================
+   Animated background (used on processing page)
+   ========================================================= */
+.animated-bg {
+  background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #f8fafc);
+  background-size: 400% 400%;
+  animation: gradient-pulse 15s ease infinite;
 }
 
-.glass-panel {
-  background: rgba(45, 52, 73, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+@keyframes gradient-pulse {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
 }
 
-.gradient-border-faint, .ghost-divider {
-  background: linear-gradient(to right, transparent, #222a3d, transparent);
-  height: 1px;
-  width: 100%;
-}
-
-.hero-gradient {
-  background: radial-gradient(circle at top right, #340080 0%, transparent 60%);
-}
-
-.gradient-border {
-  position: relative;
-  border-radius: 0.75rem;
-}
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 0.75rem;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(208, 188, 255, 0.3), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-.shimmer {
-  background: linear-gradient(90deg, transparent, rgba(208, 188, 255, 0.1), transparent);
-  background-size: 200% 100%;
-}
-
+/* =========================================================
+   Progress Ring
+   ========================================================= */
 .progress-ring-circle {
-  transition: stroke-dashoffset 0.35s ease-in-out;
+  transition: stroke-dashoffset 0.45s ease-in-out;
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
 
-.gradient-primary, .gradient-action {
-  background: linear-gradient(135deg, #d0bcff 0%, #a078ff 100%);
-}
-
-/* Old styles adapted */
+/* =========================================================
+   Dotted dropzone border (SVG dash pattern – blue)
+   ========================================================= */
 .dotted-dropzone {
-  /* Adapted for the new theme using the outline-variant color or similar */
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23494454' stroke-width='2' stroke-dasharray='10%2c 10' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%232563EBFF' stroke-width='2.5' stroke-dasharray='10%2c 10' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+  border-radius: 16px;
 }
 
+/* =========================================================
+   Drag-over Effect
+   ========================================================= */
 @keyframes pulse-subtle {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.02); }
+  50%       { transform: scale(1.02); }
 }
 
 .drag-over {
-  border-color: #d0bcff !important;
-  background-color: rgba(208, 188, 255, 0.1) !important;
+  border-color: #2563eb !important;
+  background-color: #eff6ff !important;
   animation: pulse-subtle 2s infinite ease-in-out !important;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* =========================================================
+   Fade-in animation
+   ========================================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+
 .animate-fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* =========================================================
+   Sticky header backdrop
+   ========================================================= */
+.header-blur {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =========================================================
+   Card hover lift
+   ========================================================= */
+.tool-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   Material Symbols reset
+   ========================================================= */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* =========================================================
+   Shimmer for loading states
+   ========================================================= */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer-line {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   Success checkmark bounce
+   ========================================================= */
+@keyframes bounceIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+.bounce-in {
+  animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* =========================================================
+   Spin slow (for inner spinner)
+   ========================================================= */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
 }

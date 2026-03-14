@@ -4,73 +4,58 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FileConvert</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <title>FileConvert – Fast, Secure PDF & File Conversion</title>
+    <meta name="description" content="Convert PDF, Word, Excel, JPG and more with FileConvert. Free online file converter – fast, secure, and no software installation required." />
     <!-- Google Fonts & Material Symbols -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-    <!-- Tailwind Config -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config – Light Mode Palette -->
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
             colors: {
-              "surface-container-highest": "#2d3449",
-              "primary-fixed-dim": "#d0bcff",
-              "tertiary": "#ffb869",
-              "on-secondary-fixed": "#001f24",
-              "tertiary-container": "#ca801e",
-              "on-error-container": "#ffdad6",
-              "on-tertiary": "#482900",
-              "surface-dim": "#0b1326",
-              "secondary-container": "#00e3fd",
-              "inverse-surface": "#dae2fd",
-              "primary-fixed": "#e9ddff",
-              "surface": "#0b1326",
-              "on-primary-fixed": "#23005c",
-              "on-primary-fixed-variant": "#5516be",
-              "on-surface": "#dae2fd",
-              "error-container": "#93000a",
-              "surface-container-low": "#131b2e",
-              "error": "#ffb4ab",
-              "surface-variant": "#2d3449",
-              "tertiary-fixed": "#ffdcbb",
-              "surface-bright": "#31394d",
-              "on-secondary": "#00363d",
-              "secondary-fixed-dim": "#00daf3",
-              "outline-variant": "#494454",
-              "on-secondary-container": "#00616d",
-              "secondary": "#bdf4ff",
-              "surface-container-lowest": "#060e20",
-              "on-tertiary-fixed-variant": "#673d00",
-              "outline": "#958ea0",
-              "on-primary": "#3c0091",
-              "inverse-on-surface": "#283044",
-              "surface-container": "#171f33",
-              "on-tertiary-container": "#3f2300",
-              "background": "#0b1326",
-              "on-error": "#690005",
-              "on-primary-container": "#340080",
-              "on-surface-variant": "#cbc3d7",
-              "on-tertiary-fixed": "#2c1700",
-              "surface-container-high": "#222a3d",
-              "inverse-primary": "#6d3bd7",
-              "secondary-fixed": "#9cf0ff",
-              "on-background": "#dae2fd",
-              "tertiary-fixed-dim": "#ffb869",
-              "primary-container": "#a078ff",
-              "primary": "#d0bcff",
-              "surface-tint": "#d0bcff",
-              "on-secondary-fixed-variant": "#004f58"
+              primary:        '#2563eb',
+              'primary-dark': '#1d4ed8',
+              'primary-light':'#eff6ff',
+              'primary-soft': '#bfdbfe',
+              success:        '#22c55e',
+              'success-bg':   '#f0fdf4',
+              'success-border':'#bbf7d0',
+              danger:         '#ef4444',
+              'slate-surface':'#f8fafc',
+              'slate-card':   '#ffffff',
+              'slate-border': '#e2e8f0',
+              'slate-muted':  '#64748b',
+              'slate-dim':    '#94a3b8',
             },
             fontFamily: {
-              "headline": ["Manrope", "sans-serif"],
-              "body": ["Inter", "sans-serif"],
-              "label": ["Inter", "sans-serif"]
+              sans:     ['Inter', 'sans-serif'],
+              headline: ['Manrope', 'sans-serif'],
             },
-            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            animation: {
+              'spin-slow':     'spin 3s linear infinite',
+              'gradient-pulse':'gradient-pulse 15s ease infinite',
+              'fade-in-up':    'fadeInUp 0.5s ease-out forwards',
+              'pulse-subtle':  'pulseSubtle 2s ease-in-out infinite',
+            },
+            keyframes: {
+              'gradient-pulse': {
+                '0%,100%': { backgroundPosition: '0% 50%' },
+                '50%':     { backgroundPosition: '100% 50%' },
+              },
+              fadeInUp: {
+                from: { opacity: '0', transform: 'translateY(12px)' },
+                to:   { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseSubtle: {
+                '0%,100%': { transform: 'scale(1)' },
+                '50%':     { transform: 'scale(1.02)' },
+              },
+            },
           },
         },
       }
@@ -78,7 +63,6 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7444598656166942"
      crossorigin="anonymous"></script>
-    
     <script>
       window.adsbygoogle = window.adsbygoogle || [];
       function adsbygoogle_push(adObj) {
@@ -86,7 +70,7 @@
       }
     </script>
   </head>
-  <body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col antialiased">
+  <body class="bg-slate-surface text-slate-800 font-sans min-h-screen flex flex-col antialiased">
     <div id="root" class="flex-grow flex flex-col min-h-screen"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
