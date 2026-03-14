@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
+import AdSenseAd from './components/AdSenseAd';
 import './index.css';
 
 const CONVERSION_OPTIONS = [
@@ -175,6 +176,13 @@ function App() {
         </div>
       </header>
 
+      {/* Ad Banner After Header */}
+      <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 py-4">
+        <div className="container mx-auto px-4">
+          <AdSenseAd />
+        </div>
+      </div>
+
       <main className="flex-grow flex flex-col items-center w-full">
         
         {/* ================= STATE: IDLE / UPLOAD ================= */}
@@ -307,6 +315,13 @@ function App() {
                   </div>
                   
                 </div>
+              </div>
+            </section>
+
+            {/* Ad Space - After Tools Section */}
+            <section className="py-12 bg-white dark:bg-slate-800">
+              <div className="container mx-auto px-4">
+                <AdSenseAd className="my-6" />
               </div>
             </section>
           </div>
@@ -442,6 +457,11 @@ function App() {
                   </button>
                 </div>
               </section>
+
+              {/* Ad Space - Success Section */}
+              <section className="mt-12 bg-slate-50 dark:bg-slate-800 rounded-2xl p-8">
+                <AdSenseAd className="my-4" />
+              </section>
             </div>
           </div>
         )}
@@ -449,6 +469,19 @@ function App() {
 
       {/* Footer Main */}
       <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 py-12 mt-auto relative z-10">
+        
+        {/* Ad Banner - Footer Top */}
+        <div className="border-b border-slate-100 dark:border-slate-700 mb-8 pb-8">
+          <div className="container mx-auto px-4">
+            <AdSenseAd 
+              slot="2642450797"
+              format="auto"
+              fullWidthResponsive={true}
+              className="my-4"
+            />
+          </div>
+        </div>
+
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2 mb-4 md:mb-0">
